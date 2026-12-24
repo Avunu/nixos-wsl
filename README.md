@@ -16,7 +16,7 @@ There is no local flake: the configuration and its pinned inputs live here, and 
 
 ## Updates
 
-Dependabot moves the flake inputs in this repository. Once a change lands on `main`, a daily timer on each machine runs `system-upgrade`, which rebuilds from `github:Avunu/nixos-wsl#nixos` only when the repository's revision differs from the one the running system was built from. Run `system-upgrade` to pull it in sooner, or rerun the command above.
+Dependabot moves the flake inputs in this repository. Once a change lands on `main`, a daily timer on each machine runs `system-upgrade`, which rebuilds from `github:Avunu/nixos-wsl#nixos` only when the repository's revision is not the one it last activated. Run `system-upgrade` to pull it in sooner, or rerun the command above.
 
 ## Development
 
