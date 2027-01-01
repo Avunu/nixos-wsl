@@ -171,12 +171,16 @@
               # cgroup fails.
               use-cgroups = false;
               extra-sandbox-paths = lib.mkIf cfg.ccache [ "/var/cache/ccache" ];
-              extra-substituters = lib.mkIf cfg.atticIntegration [
-                "https://attic.batonac.com/k3s?priority=43"
-              ];
-              extra-trusted-public-keys = lib.mkIf cfg.atticIntegration [
-                "k3s:A8GYNJNy2p/ZMtxVlKuy1nZ8bnZ84PVfqPO6kg6A6qY="
-              ];
+              # Determinate Nix is not in cache.nixos.org: without its cache, a machine that moves to it
+              # compiles it. Once there, its daemon adds the cache by itself.
+              extra-substituters = [
+                "https://install.determinate.systems"
+              ]
+              ++ lib.optional cfg.atticIntegration "https://attic.batonac.com/k3s?priority=43";
+              extra-trusted-public-keys = [
+                "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
+              ]
+              ++ lib.optional cfg.atticIntegration "k3s:A8GYNJNy2p/ZMtxVlKuy1nZ8bnZ84PVfqPO6kg6A6qY=";
             };
 
             programs = {
